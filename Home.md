@@ -1,1 +1,29 @@
 Welcome to the fabric-common-chaincode-golang wiki!
+
+
+- All contracts must implement the `contractapi.ContractInterface`. 
+    - The easiest way to do this is to embed the `contractapi.Contract` struct within your own contract
+- All public functions of a contract struct will be exposed to chaincode. 
+## function parameters 
+- First parameter as type `contractapi.TransactionContextInterface` is the context. It can be ignored
+- For the rest only following parameter types are accepted: 
+    
+      ```
+      string
+      bool
+      int (including int8, int16, int32 and int64)
+      uint (including uint8, uint16, uint32 and uint64)
+      float32
+      float64
+      time.Time
+      Arrays/slices of any allowable type
+      Structs (whose public fields are all of the allowable types or another struct)
+      Pointers to structs
+      Maps with a key of type string and values of any of the allowable types
+      interface{} (It means any type. But you cannot specify the actual type inheriting interface{} as return type of function)  
+      ```
+## function return values
+- If the function is defined to return zero values then a success response will be returned for all calls to that contract function
+- If the function is defined to return one value then that value may be any of the allowable types listed for parameters or error.
+- If the function is defined to return two values then the first may be any of the allowable types listed for parameters and the second must be error
+
