@@ -1,0 +1,2 @@
+**`failed to invoke chaincode name:"lscc" , error: API error (400): OCI runtime create failed: container_linux.go:348: starting container process caused "exec: \"chaincode\": executable file not found in $PATH": unknown`**
+- Due to package name for golang-chaincode entrance is not `main`
