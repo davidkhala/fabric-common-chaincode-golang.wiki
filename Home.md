@@ -20,10 +20,13 @@ Welcome to the fabric-common-chaincode-golang wiki!
       Structs (whose public fields are all of the allowable types or another struct)
       Pointers to structs
       Maps with a key of type string and values of any of the allowable types
-      interface{} (It means any type. But you cannot specify the actual type inheriting interface{} as return type of function)  
+      interface{} (It means any type. But you cannot specify the actual type inheriting interface{} as return type of function
+(Only allowed when directly taken in, will receive a string type when called via a transaction)  )
       ```
 ## function return values
 - If the function is defined to return zero values then a success response will be returned for all calls to that contract function
 - If the function is defined to return one value then that value may be any of the allowable types listed for parameters or error.
 - If the function is defined to return two values then the first may be any of the allowable types listed for parameters and the second must be error
+
+
 
