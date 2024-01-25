@@ -7,21 +7,19 @@ Welcome to the fabric-common-chaincode-golang wiki!
 ## function parameters 
 - First parameter as type `contractapi.TransactionContextInterface` is the context. It can be ignored
 - For the rest only following parameter types are accepted: 
-    
-      ```
+  ```
       string
       bool
       int (including int8, int16, int32 and int64)
       uint (including uint8, uint16, uint32 and uint64)
-      float32
-      float64
+      float (float32, float64)
       time.Time
       Arrays/slices of any allowable type
-      Structs (whose public fields are all of the allowable types or another struct)
-      Pointers to structs
-      Maps with a key of type string and values of any of the allowable types
+      Struct (whose public fields are all of the allowable types or another struct)
+      Pointer to struct
+      map[string][...] with values of any of the allowable types
       interface{} (dead option in nodejs)
-      ```
+  ```
 ### Common types that are not accepted
 - `[]byte`: use `string` instead
 - Any type that is nil (nodejs gateway limit)
@@ -36,8 +34,11 @@ Welcome to the fabric-common-chaincode-golang wiki!
   - `string`
   - `error`
   - `bool`
-  - , float32, float64, int, int16, int32, int64, int8, interface, string, uint, uint16, uint32, uint64 and uint8`
+  - float: `float32`, `float64`
+  - `int`: `int16`, `int32`, `int64`, `int8`, `uint`, `uint16`, `uint32`, `uint64`, `uint8`
+  - interface
 - an array/slice of allowed return types
 
 ### Common types that are not accepted
 - pointer
+- time.Time
