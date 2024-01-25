@@ -20,16 +20,24 @@ Welcome to the fabric-common-chaincode-golang wiki!
       Structs (whose public fields are all of the allowable types or another struct)
       Pointers to structs
       Maps with a key of type string and values of any of the allowable types
-      interface{} (It means any type. But you cannot specify the actual type inheriting interface{} as return type of function)
+      interface{} (dead option in nodejs)
       ```
-- Common types that are not accepts
-  - `[]byte`: use `string` instead
-  - Any type that is nil
-  - `...`: parameter like `...string` or `...int` cannot be handled by gateway.
+### Common types that are not accepted
+- `[]byte`: use `string` instead
+- Any type that is nil (nodejs gateway limit)
+- `...`: parameter like `...string` or `...int` (nodejs gateway limit)
 ## function return values
 - If the function is defined to return zero values then a success response will be returned for all calls to that contract function
 - If the function is defined to return one value then that value may be any of the allowable types listed for parameters or error.
 - If the function is defined to return two values then the first may be any of the allowable types listed for parameters and the second must be error
+### Allowed return types
+- a struct
+- one of the basic types
+  - `string`
+  - `error`
+  - `bool`
+  - , float32, float64, int, int16, int32, int64, int8, interface, string, uint, uint16, uint32, uint64 and uint8`
+- an array/slice of allowed return types
 
-
-
+### Common types that are not accepted
+- pointer
