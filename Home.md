@@ -25,6 +25,7 @@ Welcome to the fabric-common-chaincode-golang wiki!
 - Common types that are not accepts
   - `[]byte`: use `string` instead
   - Any type that is nil
+  - `...`: parameter like `...string` or `...int` cannot be handled by gateway.
 ## function return values
 - If the function is defined to return zero values then a success response will be returned for all calls to that contract function
 - If the function is defined to return one value then that value may be any of the allowable types listed for parameters or error.
