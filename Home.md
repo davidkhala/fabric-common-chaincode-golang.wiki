@@ -22,7 +22,7 @@ Welcome to the fabric-common-chaincode-golang wiki!
   ```
 ### Common types that are not accepted
 - `[]byte`: use `string` instead
-- Any type that is nil (nodejs gateway limit)
+- Any type that is nil (nodejs gateway limit): Instead, you can give empty value(s) to indicate undefined.
 - `...`: parameter like `...string` or `...int` (nodejs gateway limit)
 ## function return values
 - If the function is defined to return zero values then a success response will be returned for all calls to that contract function
