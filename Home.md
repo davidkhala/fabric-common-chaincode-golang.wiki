@@ -38,7 +38,7 @@ Welcome to the fabric-common-chaincode-golang wiki!
   - `int`: `int16`, `int32`, `int64`, `int8`, `uint`, `uint16`, `uint32`, `uint64`, `uint8`
   - interface
 - an array/slice of allowed return types
+- `time.Time`: serialized in node client in format of `2024-01-29T01:55:45.000Z`
 
 ### Common types that are not accepted
 - pointer
-- time.Time
